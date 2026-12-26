@@ -35,7 +35,8 @@
                     <li><a href="#examples-section">3. Praktické příklady</a></li>
                     <li><a href="#containerfile-section">4. Containerfile / Dockerfile</a></li>
                     <li><a href="#builder-section">5. Generátor <code>podman run</code></a></li>
-                    <li><a href="#quiz-section">6. Ověřovací mini-kvíz</a></li>
+                    <li><a href="#cli-studio-section">6. Podman CLI Studio (Příkazy &amp; scénáře)</a></li>
+                    <li><a href="#quiz-section">7. Ověřovací mini-kvíz</a></li>
                 </ul>
             </nav>
         </aside>
@@ -169,8 +170,47 @@
                 <div id="builder-explain" class="builder-explain"></div>
             </section>
 
+            <section id="cli-studio-section" class="wiki-section">
+                <h2>6. Podman CLI Studio — Generátor příkazů a hotové scénáře</h2>
+                <p class="section-intro">Vyber si běžný úkol nebo hotový scénář a vygeneruj si přesné CLI příkazy připravené ke zkopírování do terminálu.</p>
+                <div id="cli-presets" class="cli-presets"></div>
+                <div class="builder-form">
+                    <div class="builder-grid">
+                        <div class="field">
+                            <label for="cli-action">Typ CLI operace</label>
+                            <select id="cli-action">
+                                <option value="build">Sestavení obrazu (podman build)</option>
+                                <option value="exec">Vstup do kontejneru (podman exec)</option>
+                                <option value="logs">Sledování logů (podman logs)</option>
+                                <option value="volume">Správa volume (podman volume)</option>
+                                <option value="pod">Práce s Podem (podman pod)</option>
+                                <option value="kube">Export do Kubernetes (generate/play kube)</option>
+                                <option value="cleanup">Diagnostika a úklid (ps / stats / prune)</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="cli-target">Název / Tag / Kontejner</label>
+                            <input type="text" id="cli-target" value="moje-app:1.0">
+                        </div>
+                        <div class="field">
+                            <label for="cli-extra">Doplňující parametr (shell / port / soubor)</label>
+                            <input type="text" id="cli-extra" value="Containerfile">
+                        </div>
+                    </div>
+                </div>
+                <div class="terminal-box">
+                    <div class="terminal-bar">
+                        <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                        <span class="terminal-title">podman cli — ready to run</span>
+                        <button type="button" id="cli-copy" class="btn-copy">Kopírovat</button>
+                    </div>
+                    <pre><code id="cli-output"></code></pre>
+                </div>
+                <div id="cli-explain" class="builder-explain"></div>
+            </section>
+
             <section id="quiz-section" class="wiki-section">
-                <h2>6. Ověřovací mini-kvíz</h2>
+                <h2>7. Ověřovací mini-kvíz</h2>
                 <div class="quiz-header">
                     <span id="quiz-score">Skóre: 0 / 7</span>
                     <button type="button" id="quiz-reset" class="btn-secondary">Resetovat kvíz</button>
@@ -186,6 +226,7 @@
 
     <script src="data-content.js"></script>
     <script src="app.js"></script>
+    <script src="cli-studio.js"></script>
     <script src="ux-polish.js"></script>
 </body>
 </html>
