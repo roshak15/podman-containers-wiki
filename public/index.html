@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interaktivní studentská Wiki o kontejnerech: srovnání LXC, Docker a Podman, praktické příklady portů, volumes a podů, Containerfile/Dockerfile, generátor příkazů a kvíz.">
+    <title>Kontejnery & Podman Wiki</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand-title">Kontejnery & Podman Wiki</div>
+        <input type="search" id="search-input" placeholder="Hledat příkaz, flag nebo téma (např. :Z, volume, LXC)...">
+        <button id="theme-toggle">Tmavý režim</button>
+    </header>
+    <div class="wiki-layout">
+        <aside class="sidebar">
+            <nav aria-label="Obsah Wiki">
+                <ul id="nav-list">
+                    <li><a href="#intro-comparison">1. Úvod a srovnání: LXC vs. Docker vs. Podman</a></li>
+                    <li><a href="#basics-cheatsheet">2. Základní práce s Podmanem (Cheatsheet)</a></li>
+                    <li><a href="#examples-section">3. Praktické příklady (Porty, Volumes, Env, Pody)</a></li>
+                    <li><a href="#containerfile-section">4. Containerfile / Dockerfile</a></li>
+                    <li><a href="#builder-section">5. Interaktivní generátor příkazu <code>podman run</code></a></li>
+                    <li><a href="#quiz-section">6. Ověřovací mini-kvíz</a></li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="content">
+            <h1>Kontejnery a Podman</h1>
+            <p>Interaktivní studijní materiály pro IT studenty.</p>
+            <section id="intro-comparison" class="wiki-section">
+                <h2>1. Úvod a srovnání: LXC vs. Docker vs. Podman</h2>
+                <div id="comparison-container"></div>
+            </section>
+            <section id="basics-cheatsheet" class="wiki-section">
+                <h2>2. Základní práce s Podmanem (Cheatsheet)</h2>
+                <div id="cheatsheet-container"></div>
+            </section>
+            <section id="examples-section" class="wiki-section">
+                <h2>3. Praktické příklady (Porty, Volumes, Env, Pody)</h2>
+                <div id="examples-container"></div>
+            </section>
+            <section id="containerfile-section" class="wiki-section">
+                <h2>4. Containerfile / Dockerfile</h2>
+                <div id="containerfile-container"></div>
+            </section>
+            <section id="builder-section" class="wiki-section">
+                <h2>5. Interaktivní generátor příkazu <code>podman run</code></h2>
+                <form>
+                    <label for="b-image">Image:</label>
+                    <input type="text" id="b-image" list="image-presets" value="nginx:alpine">
+                    <datalist id="image-presets">
+                        <option value="nginx:alpine">
+                        <option value="python:3.12-slim">
+                        <option value="node:22-alpine">
+                        <option value="postgres:16-alpine">
+                        <option value="alpine:latest">
+                    </datalist>
+                    <label for="b-name">Název kontejneru:</label>
+                    <input type="text" id="b-name" value="muj-web">
+                    <label for="b-mode">Režim:</label>
+                    <select id="b-mode">
+                        <option value="-d">Na pozadí (-d)</option>
+                        <option value="-it">Interaktivní terminál (-it)</option>
+                    </select>
+                    <label for="b-rm"><input type="checkbox" id="b-rm"> Smazat po zastavení (--rm)</label>
+                    <label for="b-host-port">Host port:</label>
+                    <input type="number" id="b-host-port" value="8080">
+                    <label for="b-container-port">Kontejner port:</label>
+                    <input type="number" id="b-container-port" value="80">
+                    <label for="b-vol-host">Host volume:</label>
+                    <input type="text" id="b-vol-host" value="./html">
+                    <label for="b-vol-container">Kontejner volume:</label>
+                    <input type="text" id="b-vol-container" value="/usr/share/nginx/html">
+                    <label for="b-selinux">SELinux:</label>
+                    <select id="b-selinux">
+                        <option value=":Z">Privátní SELinux (:Z)</option>
+                        <option value=":z">Sdílený SELinux (:z)</option>
+                        <option value=""></option>
+                    </select>
+                    <label for="b-env">Environment:</label>
+                    <input type="text" id="b-env" placeholder="APP_ENV=dev">
+                </form>
+                <pre><code id="builder-output"></code></pre>
+                <button type="button" id="builder-copy" class="btn-copy">Kopírovat</button>
+                <div id="builder-explain" class="builder-explain"></div>
+            </section>
+            <section id="quiz-section" class="wiki-section">
+                <h2>6. Ověřovací mini-kvíz</h2>
+                <div class="quiz-header">
+                    <span id="quiz-score">Skóre: 0 / 6</span>
+                    <button type="button" id="quiz-reset" class="btn-secondary">Resetovat kvíz</button>
+                </div>
+                <div id="quiz-container"></div>
+            </section>
+        </main>
+    </div>
+    <footer>
+        Studijní materiály – Kontejnery a Podman
+    </footer>
+    <script src="data-content.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
