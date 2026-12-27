@@ -124,31 +124,31 @@ CMD ["python", "app.py"]`,
     },
     {
       id: "4",
-      question: "Co znamená příznak `:Z` při vazbě?",
+      question: "Co znamená příznak :Z při připojení volume (-v)?",
       options: ["sdílený SELinux kontext", "privátní SELinux kontext", "bez SELinux kontextu", "automatický SELinux kontext"],
       correctIndex: 1,
-      explanation: "`:Z` vytvoří privátní SELinux kontext."
+      explanation: "Přepínač :Z nastaví privátní SELinux kontext jen pro daný kontejner."
     },
     {
       id: "5",
-      question: "Jaké formátu obrazů podporují Docker a Podman?",
-      options: ["OCI", "Docker", "libovolný", "OCI a Docker"],
+      question: "Jaké formáty obrazů podporují Docker a Podman?",
+      options: ["pouze vlastní", "pouze LXC", "pouze tar archivy", "OCI i Docker"],
       correctIndex: 3,
-      explanation: "Oba podporují OCI a Docker formát obrazů."
+      explanation: "Oba nástroje podporují standardní OCI i Docker formát obrazů."
     },
     {
       id: "6",
-      question: "Jaké příkazy používáme pro sestavení a spuštění kontejneru?",
-      options: ["podman build, podman run", "docker build, docker run", "podman build, docker run", "docker build, podman run"],
+      question: "Jaké příkazy používáme v Podmanu pro sestavení a spuštění kontejneru?",
+      options: ["podman build, podman run", "podman make, podman exec", "podman init, podman start", "podman pull, podman rm"],
       correctIndex: 0,
-      explanation: "Používáme `podman build` a `podman run`."
+      explanation: "Pro sestavení obrazu z Containerfile používáme podman build a pro spuštění podman run."
     },
     {
       id: "7",
       question: "Co umožňuje Kubernetes Pod v Podmanu?",
-      options: ["izolaci systému", "sdílení síťových prostředků", "bezpečnostní kontext", "automatické aktualizace"],
+      options: ["izolaci systému", "sdílení síťových prostředků (localhost)", "bezpečnostní kontext", "automatické aktualizace"],
       correctIndex: 1,
-      explanation: "Kontejnery v podu sdílejí síťové prostředky."
+      explanation: "Kontejnery v jednom podu sdílejí síťové rozhraní a komunikují spolu přes localhost."
     }
   ]
 };
